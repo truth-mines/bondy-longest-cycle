@@ -1,0 +1,54 @@
+{
+  "title": "Bondy's 1980 Longest-Cycle Conjecture (Minimum-Degree Version) for k = 4 and All Orders (Lean 4)",
+  "description": "Self-contained Lean 4.35.0 formalization of the minimum-degree version of Bondy's 1980 longest-cycle conjecture for k = 4 across all finite graph orders n: every 4-connected finite simple graph G on n vertices with minimum degree delta(G) >= (n + 12) / 5 satisfies that every simple path outside any longest cycle C has at most 3 vertices. Proves undirected Menger's theorem, Fan's (1990) average-degree path theorem, Ma-Ning-Zhao's (IMRN 2026; arXiv:2606.03696) Theorems 4.1 and 6.1, the all-orders local 4-triple-system circumference bound |C| >= 4(delta_G(H) - 2), and the Mathlib SimpleGraph.Walk headline theorem BondyLongestCycle.global_bondy_longest_cycle_four using only propext, Classical.choice, and Quot.sound with zero sorry outside Challenge.lean and zero native_decide.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "graph theory",
+    "longest cycles",
+    "Bondy conjecture",
+    "4-connected graphs",
+    "circumference",
+    "Menger theorem"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1093/imrn/rnag249",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2606.03696",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1016/0095-8956(90)90024-t",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/978-3-642-46908-4_86",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.55937/sut/1078825021",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.disc.2005.03.025",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

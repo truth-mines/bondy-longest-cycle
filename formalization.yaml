@@ -1,0 +1,175 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: >-
+    Bondy's 1980 Longest-Cycle Conjecture (Minimum-Degree Version) for k = 4 and All Orders
+  description: >-
+    Self-contained Lean 4.35.0 formalization of the minimum-degree version of Bondy's 1980
+    longest-cycle conjecture for k = 4 across all finite graph orders n: if G is a 4-connected
+    finite simple graph on n vertices with minimum degree delta(G) >= (n + 12) / 5, then for
+    every longest cycle C of G, every simple path in G - V(C) has at most 3 vertices. While
+    Ma, Ning, and Zhao (IMRN 2026; arXiv:2606.03696) proved the minimum-degree conjecture for
+    all k >= 1 when n >= 5k^2 + 7k (n >= 108 at k = 4), combining Fan's (1990) local
+    circumference bound |C| >= 4(delta_G(H) - 2) with Ma-Ning-Zhao's DFS-tree short-path bound
+    (Theorem 6.1) settles k = 4 for every finite order n. The formalization proves undirected
+    Menger's theorem, Fan's average-degree path theorem, Ma-Ning-Zhao Theorems 4.1 and 6.1, the
+    local 4-triple-system circumference bound, and the global Mathlib SimpleGraph.Walk statement
+    (matching FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean) from scratch using
+    only standard Lean axioms (propext, Classical.choice, Quot.sound) with zero sorry outside
+    Challenge.lean.
+  authors:
+    - Toru Tanaka
+  license: MIT
+  responsible_maintainers:
+    - Toru Tanaka
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05C38
+    - 05C40
+    - 05C35
+sources:
+  - title: Longest cycles and Dirac-type results in highly connected graphs
+    authors:
+      - Jie Ma
+      - Bo Ning
+      - Ziyuan Zhao
+    id: https://doi.org/10.1093/imrn/rnag249
+    type: paper
+    location: International Mathematics Research Notices 2026(21) (2026); arXiv:2606.03696
+    relationship: adapts
+    note: >-
+      Introduces the local k-triple-system formulation (Theorem 2.2), proves the average-degree
+      Bondy-Jackson path theorem with one exception vertex (Theorem 4.1) and the DFS-tree
+      short-path cycle lower bound (Theorem 6.1), and resolves Bondy's minimum-degree conjecture
+      for all n >= 5k^2 + 7k (n >= 108 at k = 4). We formalize Theorems 4.1 and 6.1 and the
+      local 4-triple-system reduction from scratch, and replace the large-n local Jung bound at
+      k = 4 with the all-orders local circumference bound |C| >= 4(delta_G(H) - 2) so that no
+      order threshold n >= 108 is needed.
+  - title: Long cycles and the codiameter of a graph, I
+    authors:
+      - Genghua Fan
+    id: https://linkinghub.elsevier.com/retrieve/pii/009589569090024T
+    type: paper
+    location: Journal of Combinatorial Theory, Series B 49(2) (1990), pp. 151-180
+    relationship: adapts
+    note: >-
+      Proves the average-degree path theorem for 2-connected graphs and an average-degree local
+      circumference bound implying |C| >= 4(delta_G(H) - 2) at k = 4. Combining this bound with
+      Ma-Ning-Zhao Theorem 6.1 at width 5 yields the minimum-degree k = 4 theorem for all finite
+      graph orders n. We formalize Fan's average-degree path theorem alongside Ma-Ning-Zhao
+      Theorem 4.1 by mutual strong induction and derive the k = 4 local circumference bound
+      directly without appealing to external circumference theorems.
+  - title: Longest paths and cycles in graphs of high degree
+    authors:
+      - J. A. Bondy
+    type: paper
+    location: Research Report CORR 80-45, Department of Combinatorics and Optimization, University of Waterloo (1980)
+    relationship: background
+    note: >-
+      Original source posing the longest-cycle conjecture in Ore-type degree-sum form
+      (sigma_{k+1}(G) >= n + k(k - 1)), whose minimum-degree specialization
+      delta(G) >= (n + k(k - 1)) / (k + 1) is the conjecture formalized here at k = 4.
+      (Technical report without a DOI.)
+  - title: Long Cycles in Graphs with Moderate Connectivity
+    authors:
+      - H. A. Jung
+    id: https://doi.org/10.1007/978-3-642-46908-4_86
+    type: paper
+    location: Topics in Combinatorics and Graph Theory, Springer (1990), pp. 765-778
+    relationship: background
+    note: >-
+      Investigates degree-sum circumference bounds of the form |C| >= k(delta - k + 2) for
+      k-connected graphs.
+  - title: On a Conjecture of Fan Concerning Average Degrees and Long Cycles
+    authors:
+      - Tomokazu Nagayama
+    id: https://doi.org/10.55937/sut/1078825021
+    type: paper
+    location: SUT Journal of Mathematics 39(2) (2003), pp. 225-250
+    relationship: background
+    note: >-
+      Disproves Fan's general average-degree conjecture for k >= 5, clarifying why the k = 4
+      local circumference bound does not extend verbatim to k >= 5.
+  - title: Some degree bounds for the circumference of graphs
+    authors:
+      - E. Vumar
+      - H.A. Jung
+    id: https://doi.org/10.1016/j.disc.2005.03.025
+    type: paper
+    location: Discrete Mathematics 299(1-3) (2005), pp. 311-334
+    relationship: background
+    note: >-
+      Discusses circumference bounds for k <= 6 and connectivity-minus-one exceptions.
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean
+    relationship: other
+    note: >-
+      Statement-only Lean 4 formalization of Bondy's conjecture and Ma-Ning-Zhao Theorem 1.1.
+      Challenge.lean adopts the same SimpleGraph.Walk, IsKConnected, circumference, and offWalk
+      formulation at k = 4 and proves the k = 4 all-orders case without sorry.
+  - id: https://proofatlas.ai/formalizations/bondy-longest-cycle-proof/
+    relationship: independent
+    note: >-
+      Independent public Lean 4 formalization on ProofAtlas by Lech Mazur targeting the general
+      all-k minimum-degree statement (Bondy.bondy_longest_cycle). This repository was developed
+      independently from scratch at k = 4 via the local 4-triple-system synthesis of Fan (1990)
+      and Ma-Ning-Zhao (2026).
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of BondyLongestCycle.global_bondy_longest_cycle_four
+    (minimum-degree Bondy longest-cycle theorem for k = 4 and all finite orders n) in Challenge.lean,
+    derived from the local 4-triple-system theorem local_bondy_longest_cycle_four in
+    BondyLongestCycle/Main.lean. Uses only propext, Classical.choice, and Quot.sound with zero
+    sorry outside Challenge.lean and zero native_decide. Scoped to the minimum-degree version at
+    k = 4; higher connectivity k >= 5 and Bondy's stronger Ore-type degree-sum conjecture
+    (sigma_5(G) >= n + 12) are not formalized here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: BondyLongestCycle.global_bondy_longest_cycle_four
+      file: BondyLongestCycle/WalkBridge.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Agentic LLM workflows developing and verifying Lean 4.35.0 proofs over Mathlib under
+        human supervision by Toru Tanaka.
+  notes: >-
+    Agentic LLM workflows assisted with structuring the self-contained Lean 4 proof modules
+    (Menger's theorem, mutual strong induction for Fan's theorem and Ma-Ning-Zhao Theorem 4.1,
+    spanning DFS trees and Theorem 6.1, local k = 4 circumference case analysis, and the Mathlib
+    SimpleGraph.Walk bridge) and running automated audits under human supervision by Toru Tanaka.
+    Every proof obligation is checked mechanically by the Lean 4.35.0 kernel and Palomar
+    Comparator without native_decide.
+review:
+  status: agent-reviewed
+  reviewers:
+    - Automated statement-fidelity, axiom, and Palomar Comparator verification
+  notes: No independent human mathematical peer review has been performed yet.
+alignment:
+  namespace: BondyLongestCycle
+  statements:
+    - source: Bondy's 1980 longest-cycle conjecture (minimum-degree version) at k = 4 for all finite graph orders n
+      lean: BondyLongestCycle.global_bondy_longest_cycle_four
+      module: Challenge
+      status: proved
+      note: >-
+        Stated over Mathlib's SimpleGraph.Walk.IsCycle, Walk.IsPath, SimpleGraph.induce,
+        SimpleGraph.Connected, and SimpleGraph.minDegree, matching
+        FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean at k = 4 (with the equivalent
+        conclusion P.support.length <= 3 instead of P.support.length + 1 <= 4, and without an
+        unnecessary DecidableEq V hypothesis). Proved via the local 4-triple-system theorem
+        BondyLongestCycle.local_bondy_longest_cycle_four in BondyLongestCycle/Main.lean.
+acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator).
